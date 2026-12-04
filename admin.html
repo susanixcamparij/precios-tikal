@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#004BAC">
+<meta name="robots" content="noindex">
+<title>Distribuidora Tikal · Administrador</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="app">
+  <div id="banda" class="banda oculto"></div>
+
+  <!-- INGRESO -->
+  <section id="v-login" class="pagina" style="padding-top:72px">
+    <img class="logo-ancho" src="img/logo.png" alt="Tikalplast" style="height:84px">
+    <div class="h1" style="font-size:24px;margin-top:22px">Acceso administradores</div>
+    <p class="aviso" style="font-size:14px;margin-top:6px">Solo administradores. Los trabajadores consultan precios sin entrar aquí.</p>
+    <form id="f-login" autocomplete="on">
+      <label class="campo">Número de teléfono<input id="l-usuario" type="tel" inputmode="tel" autocomplete="username" required placeholder="ej. 5555 1234"></label>
+      <label class="campo">Contraseña<input id="l-clave" type="password" autocomplete="current-password" required></label>
+      <button class="btn ancho" style="margin-top:22px" id="l-entrar">Entrar</button>
+      <p id="l-error" class="aviso" style="color:var(--rojo);margin-top:12px"></p>
+    </form>
+    <p style="text-align:center;margin-top:40px"><a href="index.html">Volver a consulta de precios</a></p>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="v-productos" class="oculto">
+    <header class="encabezado">
+      <div class="fila entre">
+        <div><div class="sub">Administrador · <span id="quien"></span></div><div class="h1">Productos</div></div>
+        <div class="fila" style="gap:4px"><a class="btn-icono sin-borde" href="index.html" aria-label="Ver consulta" id="ico-ver"></a><button class="btn-icono sin-borde" id="b-salir" aria-label="Cerrar sesión"></button></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <label class="buscador"><span id="ico-buscar"></span><input id="p-q" type="search" placeholder="Buscar para editar" aria-label="Buscar producto"></label>
+      <div class="filtros"><select class="selector" id="p-cat" aria-label="Categoría"></select></div>
+    </header>
+    <div class="conteo"><span id="p-conteo"></span><span>Disponible</span></div>
+    <div class="lista" id="p-lista"></div>
+    <button class="fab" id="b-nuevo"></button>
+  </section>
+
+  <!-- EDITAR -->
+  <section id="v-editar" class="oculto">
+    <header class="encabezado fila" style="gap:4px">
+      <button class="btn-icono sin-borde" id="e-volver" aria-label="Volver"></button>
+      <span style="font-size:16px;font-weight:600;flex:1" id="e-titulo">Editar producto</span>
+      <button class="btn chico" id="e-guardar">Guardar</button>
+    </header>
+    <div class="pagina" id="e-cuerpo"></div>
+  </section>
+
+  <!-- CATEGORIAS Y MARCAS -->
+  <section id="v-categorias" class="oculto">
+    <div class="pagina">
+      <div class="fila entre"><div><div class="sub">Administrador</div><div class="h1">Categorías y marcas</div></div><button class="btn chico" id="c-nueva"></button></div>
+      <div class="segmento" id="c-tabs" style="margin-top:14px"><button class="activo" data-t="cat">Categorías</button><button data-t="mar">Marcas</button></div>
+      <div id="c-lista" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- LISTA DE PRECIOS -->
+  <section id="v-lista" class="oculto">
+    <div class="pagina">
+      <div class="sub">Administrador</div><div class="h1">Lista de precios</div>
+      <div class="seccion">CATEGORÍAS</div>
+      <select class="selector" id="lp-cat" style="width:100%;max-width:100%;height:46px;font-size:15px"></select>
+      <div class="seccion">PRECIOS A INCLUIR</div>
+      <label class="check alto"><input type="checkbox" id="lp-menor" checked> Por menor</label>
+      <label class="check alto"><input type="checkbox" id="lp-mayor" checked> Por mayor</label>
+      <label class="check alto"><input type="checkbox" id="lp-compra"> Precio de compra</label>
+      <p class="aviso" id="lp-aviso" style="color:var(--rojo);margin:2px 0 0 28px" hidden>Con precio de compra, la lista es solo para administradores.</p>
+      <label class="check alto" style="margin-top:6px"><input type="checkbox" id="lp-agotados" checked> Incluir agotados</label>
+      <div class="seccion">FORMATO</div>
+      <div class="segmento" id="lp-formato"><button class="activo" data-f="pdf">PDF para imprimir</button><button data-f="xlsx">Excel</button></div>
+      <button class="btn ancho" style="margin-top:16px" id="lp-descargar"></button>
+
+      <div class="tarjeta" style="margin-top:22px">
+        <div class="fila" style="gap:10px"><span id="ico-subir"></span><b>Actualizar precios con Excel</b></div>
+        <p class="aviso" style="font-size:13px;color:#3D4350">Descarga la lista en Excel, cambia los precios en las columnas de precio y súbela otra vez. Antes de guardar se muestra qué cambia. No cambies la columna "ID".</p>
+        <label class="btn sec ancho" style="margin-top:6px">Subir archivo Excel<input type="file" id="lp-archivo" accept=".xlsx,.xls" hidden></label>
+        <div id="lp-cambios"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QR -->
+  <section id="v-qr" class="oculto">
+    <div class="pagina" style="text-align:center">
+      <div class="sub">Administrador</div><div class="h1">Código QR para los trabajadores</div>
+      <p class="aviso" style="font-size:14px;margin-top:8px">Al escanearlo se abre la consulta de precios. Imprímelo y pégalo en el mostrador.</p>
+      <div id="qr" style="margin:18px auto;width:260px"></div>
+      <div class="sub" id="qr-url" style="word-break:break-all"></div>
+      <div style="display:flex;gap:10px;margin-top:18px"><button class="btn ancho" id="qr-descargar"></button><button class="btn sec ancho" id="qr-copiar">Copiar enlace</button></div>
+    </div>
+  </section>
+
+  <nav class="nav oculto" id="nav"><div class="nav-in">
+    <button class="activo" data-v="productos"></button>
+    <button data-v="categorias"></button>
+    <button data-v="lista"></button>
+    <button data-v="qr"></button>
+  </div></nav>
+</div>
+
+<div class="capa oculto" id="modal" role="dialog" aria-modal="true"><div class="hoja" id="modal-hoja"></div></div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/iconos.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{border:1px solid var(--linea);border-radius:12px;padding:8px 10px;background:#fff;text-align:left;cursor:pointer}
+.stat b{display:block;font-size:19px}
+.stat span{font-size:11px;color:var(--gris)}
+.stat.activo{border-color:var(--verde);background:var(--verde-cl)}
+.stat.rojo b{color:var(--rojo)}
+.switch{width:50px;height:30px;border-radius:15px;border:0;background:#C9CED7;padding:3px;display:flex;justify-content:flex-start;cursor:pointer;flex-shrink:0}
+.switch span{width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch[aria-checked=true]{background:var(--verde);justify-content:flex-end}
+.fab{position:fixed;right:max(16px,calc(50% - 364px));bottom:84px;height:52px;padding:0 20px;border-radius:26px;background:var(--verde);color:#fff;border:0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;box-shadow:0 4px 12px rgba(0,75,172,.3);z-index:25;cursor:pointer}
+.fotos{display:flex;gap:10px;flex-wrap:wrap}
+.foto{width:92px;height:92px;border-radius:12px;background:var(--fondo2);position:relative;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:14px;border:0;background:rgba(26,29,36,.7);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.foto-add{width:92px;height:92px;border-radius:12px;border:1.5px dashed #AEB4BF;background:#fff;color:var(--verde);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;cursor:pointer}
+.pres-card{border:1px solid var(--borde);border-radius:12px;padding:12px;margin-top:10px}
+.pres-card.agot{border-color:#F3C9C0;background:#FDF8F7}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini{font-size:11px;color:var(--gris);display:block}
+.mini input,.mini select{display:block;width:100%;height:40px;margin-top:4px;padding:0 8px;border:1px solid var(--linea);border-radius:8px;font-size:14px;background:#fff;color:var(--tinta)}
+.mini input.compra{background:#FAFBFC}
+.compra-info{font-size:11px;color:var(--gris);margin-top:8px;line-height:1.45}
+.tarjeta{padding:16px;border-radius:14px;background:var(--fondo2)}
+label.check.alto{height:40px;font-size:15px}
+.fila-lista{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea2)}
+.ico-cat{width:40px;height:40px;border-radius:10px;background:var(--verde-cl);color:var(--verde);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rejilla-iconos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
+.rejilla-iconos button{height:48px;border-radius:10px;border:1px solid var(--linea);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#3D4350}
+.rejilla-iconos button.activo{border:2px solid var(--verde);background:var(--verde-cl);color:var(--verde)}
+.cambio{font-size:13px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.cambio s{color:var(--gris2)}
