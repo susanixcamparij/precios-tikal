@@ -29,6 +29,7 @@
     hielera: 'M3 9h18v11H3zM3 9l2-4h14l2 4M9 5V3h6v2M8 14h8',
     organizador: 'M4 4h16v16H4zM4 12h16M12 4v16',
     licuadora: 'M8 3h8l-1 11H9zM7 14h10l1 7H6zM12 17v1',
+    ventilador: 'M12 2.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM12 8.2v1.6M12 8.2c0-2.2 1.2-3.6 3-3.4M13.4 10.3c1.9 1 2.5 2.8 1.6 4.2M10.6 10.3c-1.9 1.1-3.8.6-4.4-.9M12 16.5V21M8 21h8',
     varios: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
     // interfaz
     buscar: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-4-4',
@@ -60,7 +61,7 @@
     excel: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12l6 6M15 12l-6 6',
     info: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 11v5M12 8h.01'
   };
-  window.ICONOS_CATEGORIA = ['silla','mesa','banco','caja','canasto','cubeta','bote','basurero','gavetero','ropero','estante','maceta','vaso','copa','plato','pichel','recipiente','olla','palangana','tina','alcancia','juguete','bebe','escoba','hielera','organizador','licuadora','varios'];
+  window.ICONOS_CATEGORIA = ['silla','mesa','banco','caja','canasto','cubeta','bote','basurero','gavetero','ropero','estante','maceta','vaso','copa','plato','pichel','recipiente','olla','palangana','tina','alcancia','juguete','bebe','escoba','hielera','organizador','licuadora','ventilador','varios'];
   window.icono = function (nombre, tam, grosor) {
     const d = P[nombre] || P.varios;
     return '<svg width="' + (tam || 22) + '" height="' + (tam || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (grosor || 1.6) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
