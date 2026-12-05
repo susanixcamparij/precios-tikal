@@ -29,6 +29,7 @@
     hielera: 'M3 9h18v11H3zM3 9l2-4h14l2 4M9 5V3h6v2M8 14h8',
     organizador: 'M4 4h16v16H4zM4 12h16M12 4v16',
     licuadora: 'M8 3h8l-1 11H9zM7 14h10l1 7H6zM12 17v1',
+    imagen: 'M4 5h16v14H4zM4 15l5-5 4 4 2-2 5 5M15 9.5a1 1 0 1 0 0-.01',
     ventilador: 'M12 2.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM12 8.2v1.6M12 8.2c0-2.2 1.2-3.6 3-3.4M13.4 10.3c1.9 1 2.5 2.8 1.6 4.2M10.6 10.3c-1.9 1.1-3.8.6-4.4-.9M12 16.5V21M8 21h8',
     varios: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
     // interfaz

@@ -242,7 +242,8 @@
         '</div>';
     }).join('');
     $('#e-cuerpo').innerHTML =
-      '<div class="seccion">FOTOS (OPCIONAL)</div><div class="fotos">' + fotos + '<label class="foto-add">' + icono('camara', 24) + 'Tomar o subir<input type="file" accept="image/*" id="e-foto" hidden multiple></label></div>' +
+      '<div class="seccion">FOTOS (OPCIONAL)</div><div class="fotos">' + fotos + '<label class="foto-add">' + icono('camara', 24) + 'Tomar foto<input type="file" accept="image/*" capture="environment" class="e-foto" hidden></label>' +
+      '<label class="foto-add">' + icono('imagen', 24) + 'Galería<input type="file" accept="image/*" class="e-foto" hidden multiple></label></div>' +
       '<label class="campo">Nombre<input id="e-nombre" value="' + T.esc(e.nombre) + '" required></label>' +
       '<div class="grid2"><label class="campo">Categoría<select id="e-cat">' + opciones(D.categorias, e.categoria_id, '', '+ Nueva categoría') + '</select></label>' +
       '<label class="campo">Marca<select id="e-marca">' + opciones(D.marcas, e.marca_id, 'Sin marca', '+ Nueva marca') + '</select></label></div>' +
@@ -275,7 +276,7 @@
   }
   $('#e-cuerpo').addEventListener('change', async ev => {
     const t = ev.target;
-    if (t.id === 'e-foto') {
+    if (t.classList.contains('e-foto')) {
       const archivos = [...t.files]; if (!archivos.length) return;
       toast('Subiendo foto…');
       for (const f of archivos) { try { edit.fotos.push(await R.subirFoto(f, edit.id)); } catch (x) { err(x); } }
